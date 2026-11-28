@@ -1,0 +1,155 @@
+<!DOCTYPE html>  <html lang="id">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1">  
+<title>ADDVANE Autonomous</title>  
+<style>  
+*{box-sizing:border-box}  
+body{  
+ margin:0;background:#080d18;color:#edf2ff;  
+ font-family:Arial,sans-serif;padding:20px;  
+}  
+header{display:flex;justify-content:space-between;align-items:center}  
+.logo{font-size:25px;font-weight:bold;color:#55b9ff}  
+.tag{color:#8da3bf;font-size:12px;margin-top:5px}  
+.panel{  
+ background:#111c2e;border:1px solid #263b58;  
+ border-radius:14px;padding:17px;margin-top:18px;  
+}  
+h2{font-size:17px;margin:0 0 15px}  
+.grid{  
+ display:grid;grid-template-columns:repeat(2,1fr);  
+ gap:12px;  
+}  
+.agent{  
+ background:#17253b;border:1px solid #2b4262;  
+ border-radius:12px;padding:14px;  
+}  
+.agent h3{margin:0 0 8px;font-size:15px}  
+.role{font-size:12px;color:#9db0ca;min-height:30px}  
+.status{font-size:11px;color:#ffca70;margin-top:12px}  
+.dot{display:inline-block;width:7px;height:7px;  
+ background:#ffbd55;border-radius:50%;margin-right:5px}  
+input,button{  
+ width:100%;padding:13px;border-radius:9px;  
+ border:1px solid #314766;background:#0b1423;  
+ color:white;font-size:14px;margin-top:9px;  
+}  
+button{  
+ background:#087fd1;border:0;font-weight:bold;  
+ cursor:pointer;  
+}  
+button:active{opacity:.7}  
+.stat{display:flex;justify-content:space-between;  
+ color:#aabbd2;font-size:13px;margin:12px 0}  
+.value{color:#58c4ff;font-weight:bold}  
+.task{  
+ background:#0b1423;padding:12px;border-radius:9px;  
+ margin-top:10px;font-size:13px;  
+}  
+small{color:#9aacc5}  
+footer{text-align:center;color:#7388a5;  
+ font-size:11px;margin:25px 0}  
+@media(min-width:650px){  
+ body{max-width:850px;margin:auto}  
+ .grid{grid-template-columns:repeat(3,1fr)}  
+}  
+</style>  
+</head>  
+<body>  <header>  
+ <div>  
+  <div class="logo">ADDVANE</div>  
+  <div class="tag">AUTONOMOUS AI SYSTEM</div>  
+ </div>  
+ <div style="color:#55b9ff;font-size:12px">  
+  STARTER V1.0  
+ </div>  
+</header>  <div class="panel">  
+ <h2>Dashboard Overview</h2>  
+ <div class="stat">  
+  <span>Total AI Agents</span>  
+  <span class="value">06</span>  
+ </div>  
+ <div class="stat">  
+  <span>Backend Connection</span>  
+  <span style="color:#ffbd55">Belum terhubung</span>  
+ </div>  
+ <div class="stat">  
+  <span>System Mode</span>  
+  <span class="value">STARTER</span>  
+ </div>  
+</div>  <div class="panel">  
+ <h2>Enam Autonomous Agents</h2>  
+ <div class="grid">    <div class="agent">  
+   <h3>🔵 NOVA</h3>  
+   <div class="role">AI Strategy & Planning</div>  
+   <div class="status"><span class="dot"></span>Belum terhubung</div>  
+  </div>    <div class="agent">  
+   <h3>🟣 PIXEL</h3>  
+   <div class="role">Creative & Design</div>  
+   <div class="status"><span class="dot"></span>Belum terhubung</div>  
+  </div>    <div class="agent">  
+   <h3>🟢 ARTHUR</h3>  
+   <div class="role">Research & Analysis</div>  
+   <div class="status"><span class="dot"></span>Belum terhubung</div>  
+  </div>    <div class="agent">  
+   <h3>🟠 ATLAS</h3>  
+   <div class="role">Operations & Execution</div>  
+   <div class="status"><span class="dot"></span>Belum terhubung</div>  
+  </div>    <div class="agent">  
+   <h3>🔴 VICTOR</h3>  
+   <div class="role">Monitoring & Evaluation</div>  
+   <div class="status"><span class="dot"></span>Belum terhubung</div>  
+  </div>    <div class="agent">  
+   <h3>⚪ ELLA</h3>  
+   <div class="role">Coordination & Assistance</div>  
+   <div class="status"><span class="dot"></span>Belum terhubung</div>  
+  </div>   </div>  
+</div>  <div class="panel">  
+ <h2>Task Center</h2>  
+ <small>Masukkan tugas untuk dicatat dalam demo dashboard.</small>  
+ <input id="taskInput" placeholder="Tuliskan tugas ADDVANE...">  
+ <button onclick="addTask()">+ Tambahkan Tugas</button>  
+ <div id="tasks">  
+  <div class="task">Belum ada tugas baru.</div>  
+ </div>  
+</div>  <div class="panel">  
+ <h2>System Information</h2>  
+ <div class="stat">  
+  <span>Worker Interval</span>  
+  <span class="value">20 Seconds</span>  
+ </div>  
+ <div class="stat">  
+  <span>Database</span>  
+  <span class="value">Supabase (Belum dihubungkan)</span>  
+ </div>  
+ <div class="stat">  
+  <span>AI Provider</span>  
+  <span class="value">OpenAI (Belum dihubungkan)</span>  
+ </div>  
+</div>  <footer>  
+ ADDVANE AUTONOMOUS STARTER<br>  
+ Dashboard Preview — Backend Integration Pending  
+</footer>  <script>  
+function addTask(){  
+ const input=document.getElementById("taskInput");  
+ const list=document.getElementById("tasks");  
+ const value=input.value.trim();  
+  
+ if(!value){  
+  alert("Silakan tulis tugas terlebih dahulu.");  
+  return;  
+ }  
+  
+ if(list.innerText==="Belum ada tugas baru."){  
+  list.innerHTML="";  
+ }  
+  
+ const item=document.createElement("div");  
+ item.className="task";  
+ item.textContent="📋 "+value+" — Dicatat lokal, belum dikirim ke backend";  
+ list.prepend(item);  
+ input.value="";  
+}  
+</script>  </body>  
+</html>
