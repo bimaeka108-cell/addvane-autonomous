@@ -9,9 +9,4 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
       ADMIN_TOKEN: ${ADMIN_TOKEN:-}
-    volumes:
-      - addvane_data:/app
     restart: unless-stopped
-
-volumes:
-  addvane_data:
